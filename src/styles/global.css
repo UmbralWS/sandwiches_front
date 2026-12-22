@@ -15,6 +15,7 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
+  overflow-x: clip;
 }
 
 a {
@@ -98,10 +99,13 @@ textarea {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card-body {
   padding: 20px;
+  min-width: 0;
 }
 
 /* Forms */
@@ -280,7 +284,7 @@ textarea {
 
 .option-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
   gap: 12px;
 }
 
@@ -306,7 +310,7 @@ textarea {
 
 .flavor-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: 12px;
 }
 
@@ -319,6 +323,8 @@ textarea {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .flavor-card.has-qty {
@@ -617,6 +623,18 @@ textarea {
   }
 }
 
+@media (max-width: 480px) {
+  .store-main {
+    padding: 16px 12px 48px;
+  }
+  .card-body {
+    padding: 14px;
+  }
+  .flavor-card {
+    flex-wrap: wrap;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
@@ -734,6 +752,8 @@ textarea {
 /* Guided Wizard Flow */
 .wizard-container {
   max-width: 680px;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
 }
 

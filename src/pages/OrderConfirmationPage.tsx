@@ -13,6 +13,8 @@ export const OrderConfirmationPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const code = searchParams.get('code') ?? '';
   const mpStatus = searchParams.get('status');
+  const mpPaymentId =
+    searchParams.get('payment_id') || searchParams.get('collection_id') || '';
 
   const [order, setOrder] = useState<Order | null>(null);
   const [whatsappNumber, setWhatsappNumber] = useState('');
@@ -26,8 +28,14 @@ export const OrderConfirmationPage: React.FC = () => {
       return;
     }
 
+    const query = mpPaymentId
+      ? `?payment_id=${encodeURIComponent(mpPaymentId)}`
+      : '';
+
     Promise.all([
-      apiRequest<Order>(`/orders/by-code/${encodeURIComponent(code)}`),
+      apiRequest<Order>(
+        `/orders/by-code/${encodeURIComponent(code)}${query}`
+      ),
       apiRequest<CatalogResponse>('/catalog').catch(() => null),
     ])
       .then(([orderData, catalogData]) => {
@@ -38,7 +46,7 @@ export const OrderConfirmationPage: React.FC = () => {
       })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false));
-  }, [code]);
+  }, [code, mpPaymentId]);
 
   const buildWhatsappUrl = () => {
     if (!order || !whatsappNumber) return '#';

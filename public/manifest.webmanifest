@@ -1,0 +1,16 @@
+{
+  "name": "Sándwiches Victoria",
+  "short_name": "Sándwiches Victoria",
+  "start_url": "/admin/pedidos",
+  "display": "standalone",
+  "background_color": "#faf8fc",
+  "theme_color": "#2e103b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

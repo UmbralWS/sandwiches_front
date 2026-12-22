@@ -5,6 +5,12 @@ const API_BASE =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? '/api' : `http://${defaultHost}:4000/api`);
 
+if (typeof window !== 'undefined') {
+  console.info(
+    `[Front] Origen: ${window.location.origin} | API: ${API_BASE}`
+  );
+}
+
 const TOKEN_KEY = 'sandwiches_admin_token';
 
 export function getAdminToken(): string | null {
